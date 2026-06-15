@@ -50,14 +50,14 @@ export default function CommunitySection() {
               className="text-sm leading-relaxed mb-6"
               style={{ color: "#666", fontFamily: "'DM Sans', sans-serif", maxWidth: "420px" }}
             >
-              Connect with 550+ traders. Access 6+ years of backtested V-shape setups, exclusive prop firm deals, share your PnL, and learn from proven strategies.
+              Join 550+ futures traders and gain access to 6+ years of backtested V-Shape data, daily market insights, and exclusive prop firm discounts.
             </p>
             <ul className="flex flex-col gap-2 mb-8">
               {[
                 "6+ years of backtested V-shape setups",
                 "Exclusive prop firm discount codes",
-                "Daily PnL sharing & mentorship",
-                "Real-time market discussions",
+                "Daily setups, recaps & market discussions",
+                "Learn to identify high-probability trades",
               ].map((item) => (
                 <li
                   key={item}
@@ -70,7 +70,9 @@ export default function CommunitySection() {
               ))}
             </ul>
             <a
-              href="#"
+              href="https://discord.gg/XDXCKTFsgd"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-neon-solid rounded-sm inline-flex items-center gap-2"
               style={{ color: "white" }}
             >
@@ -84,6 +86,8 @@ export default function CommunitySection() {
           {/* Right: Discord Preview Upload */}
           <DiscordPreview />
         </div>
+
+
       </div>
     </section>
   );

@@ -18,6 +18,7 @@ interface Deal {
   featured?: boolean;
   category?: string;
   logo?: string;
+  url?: string;
 }
 
 const deals: Deal[] = [
@@ -25,80 +26,100 @@ const deals: Deal[] = [
     id: 1,
     name: "Lucid Trading",
     badge: "#1",
-    discount: "65% OFF",
-    code: "DUNGEON",
+    discount: "30% OFF",
+    code: "VAULT",
     rating: 5,
-    description: "Fast evaluations, high payout ratios, and a strong community.",
+    description: "Industry-leading futures prop firm with fast payouts and trader-friendly rules.",
     tag: "TOP RATED",
     tagColor: "#c8a84b",
     featured: true,
     category: "Prop Firms",
-    logo: "/manus-storage/pasted_file_SDFWS9_image_24d41351.png",
+    logo: "/manus-storage/lucid_9fcd89b7.png",
+    url: "https://lucidtrading.com/",
   },
   {
     id: 2,
     name: "Tradeify",
     badge: "#2",
-    discount: "70% OFF",
-    code: "DUNGEON",
+    discount: "40% OFF",
+    code: "JUNE",
     rating: 4,
-    description: "Beginner-friendly with low drawdown rules and fast scaling.",
+    description: "Flexible funding options, simple rules, and one of the most trader-focused ecosystems.",
     tag: "POPULAR",
     tagColor: "#39ff14",
     category: "Prop Firms",
-    logo: "/manus-storage/pasted_file_C6jxFz_image_7207812d.png",
+    logo: "/manus-storage/tradeify_bc6cb448.png",
+    url: "https://tradeify.co/",
   },
   {
     id: 3,
     name: "AlphaFutures",
     badge: "#3",
-    discount: "60% OFF",
-    code: "DUNGEON",
+    discount: "25% OFF",
+    code: "FRED",
     rating: 4,
-    description: "Futures specialist with competitive spreads and fast execution.",
+    description: "Built for serious futures traders with competitive pricing and reliable payouts.",
     tag: "FUTURES",
     tagColor: "#39ff14",
     category: "Prop Firms",
-    logo: "/manus-storage/pasted_file_C6jxFz_image_7207812d.png",
+    logo: "/manus-storage/alphafutures_05c7d73b.png",
+    url: "https://app.alpha-futures.com/signup/Frederik010717/",
   },
   {
     id: 4,
     name: "FundedFuturesFamily",
     badge: "#4",
     discount: "75% OFF",
-    code: "DUNGEON",
+    code: "FRED",
     rating: 5,
-    description: "Specialized in futures trading with high leverage and fast payouts.",
+    description: "Community-driven prop firm offering generous discounts and straightforward funding.",
     tag: "BEST DEAL",
     tagColor: "#39ff14",
     category: "Prop Firms",
-    logo: "/manus-storage/pasted_file_C6jxFz_image_7207812d.png",
+    logo: "/manus-storage/ffflogo_47c7e77e.svg",
+    url: "https://app.fundedfuturesfamily.com/affiliation/?ref_code=1b172420-82c9-4ab7-a146-e63b7a652709",
   },
   {
     id: 5,
     name: "FundedNext",
     badge: "#5",
-    discount: "55% OFF",
-    code: "DUNGEON",
+    discount: "47% OFF",
+    code: "FLEXJU",
     rating: 4,
-    description: "Profit share up to 90% with stellar customer support.",
+    description: "Global prop firm with high profit splits and a really strong trader support.",
     tag: "HIGH PAYOUT",
     tagColor: "#c8a84b",
     category: "Prop Firms",
-    logo: "/manus-storage/pasted_file_C6jxFz_image_7207812d.png",
+    logo: "/manus-storage/fundednext_a94234cd.png",
+    url: "https://fundednext.com/futures",
   },
   {
     id: 6,
     name: "Tradecopia",
     badge: "#1",
-    discount: "50% OFF",
-    code: "DUNGEON",
+    discount: "30% OFF",
+    code: "FRED",
     rating: 4,
-    description: "Copy trading integration with live funded account access.",
+    description: "Leading futures copy trading platform designed for passive and active traders.",
     tag: "COPY TRADER",
     tagColor: "#888888",
     category: "Copy Trader",
-    logo: "/manus-storage/tradecopia-logo.png",
+    logo: "/manus-storage/tradecopialogo_15d8e7db.png",
+    url: "https://tradecopia.com/",
+  },
+  {
+    id: 7,
+    name: "MyFundedFutures",
+    badge: "#6",
+    discount: "20% OFF",
+    code: "RAPID",
+    rating: 4,
+    description: "Popular futures prop firm known for fast payouts and flexible account options.",
+    tag: "PROP FIRM",
+    tagColor: "#39ff14",
+    category: "Prop Firms",
+    logo: "/manus-storage/MFFU_a607b5fb.png",
+    url: "https://myfundedfutures.com/",
   },
 ];
 
@@ -230,7 +251,9 @@ function DealCard({ deal }: { deal: Deal }) {
 
         {/* CTA */}
         <a
-          href="#"
+          href={deal.url || "#"}
+          target="_blank"
+          rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 w-full py-2.5 rounded-sm text-sm font-semibold uppercase tracking-wider transition-all duration-150"
           style={{
             background: deal.featured ? "#39ff14" : "transparent",
@@ -277,8 +300,8 @@ export default function DealsSection() {
             className="mt-4 max-w-lg mx-auto text-sm"
             style={{ color: "#666", fontFamily: "'DM Sans', sans-serif" }}
           >
-            The best discounts on all the top firms. Get rewarded for buying accounts with code{" "}
-            <span style={{ color: "#39ff14", fontWeight: 700 }}>DUNGEON</span>.
+            Trusted prop firms with exclusive discounts. Save up to 75% using code{" "}
+            <span style={{ color: "#39ff14", fontWeight: 700 }}>FRED</span>.
           </p>
         </div>
 
@@ -300,10 +323,12 @@ export default function DealsSection() {
                 <span className="neon-text">COPY TRADER</span>
               </h3>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {copyTraders.map((deal) => (
-                <DealCard key={deal.id} deal={deal} />
-              ))}
+            <div className={copyTraders.length === 1 ? "flex justify-center" : ""}>
+              <div className={copyTraders.length === 1 ? "w-full max-w-sm" : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full"}>
+                {copyTraders.map((deal) => (
+                  <DealCard key={deal.id} deal={deal} />
+                ))}
+              </div>
             </div>
           </>
         )}

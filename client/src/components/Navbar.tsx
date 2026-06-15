@@ -19,7 +19,7 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "Deals", href: "#deals" },
+    { label: "PROP FIRMS", href: "#deals" },
     { label: "Risk Calc", href: "#calculator" },
     { label: "Backtesting", href: "#backtesting" },
   ];
@@ -84,7 +84,9 @@ export default function Navbar() {
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="#"
+              href="https://discord.gg/XDXCKTFsgd"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-neon-solid text-sm rounded-sm flex items-center gap-2"
               style={{ padding: "0.5rem 1.25rem", fontSize: "0.8rem" }}
             >
@@ -128,7 +130,9 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#community"
+              href="https://discord.gg/XDXCKTFsgd"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-neon-solid text-sm rounded-sm text-center mt-2"
               style={{ padding: "0.65rem 1.25rem", fontSize: "0.8rem" }}
               onClick={() => setMobileOpen(false)}

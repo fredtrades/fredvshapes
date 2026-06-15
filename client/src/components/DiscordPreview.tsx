@@ -7,7 +7,7 @@ import { useState, useRef } from "react";
 import { Upload, X } from "lucide-react";
 
 export default function DiscordPreview() {
-  const [preview, setPreview] = useState<string | null>(null);
+  const [preview, setPreview] = useState<string | null>("/manus-storage/discord-screenshot_1d24554a.webp");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -40,51 +40,14 @@ export default function DiscordPreview() {
     >
       {preview ? (
         <>
-          {/* Preview with close button */}
+          {/* Preview */}
           <div className="relative">
             <img
               src={preview}
               alt="Discord preview"
               className="w-full h-auto object-cover"
-              style={{ maxHeight: "400px" }}
+              style={{ display: "block" }}
             />
-            <button
-              onClick={handleClear}
-              className="absolute top-3 right-3 w-8 h-8 rounded-sm flex items-center justify-center transition-all"
-              style={{
-                background: "rgba(0, 0, 0, 0.7)",
-                color: "#39ff14",
-                border: "1px solid rgba(57, 255, 20, 0.3)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(0, 0, 0, 0.9)";
-                e.currentTarget.style.borderColor = "rgba(57, 255, 20, 0.6)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "rgba(0, 0, 0, 0.7)";
-                e.currentTarget.style.borderColor = "rgba(57, 255, 20, 0.3)";
-              }}
-            >
-              <X size={16} />
-            </button>
-          </div>
-          {/* Upload another */}
-          <div
-            className="p-4 text-center border-t"
-            style={{ borderColor: "rgba(255,255,255,0.06)" }}
-          >
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="text-xs uppercase tracking-widest font-semibold transition-colors"
-              style={{
-                color: "#39ff14",
-                fontFamily: "'DM Sans', sans-serif",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#4fff25")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#39ff14")}
-            >
-              Upload Different Image
-            </button>
           </div>
         </>
       ) : (
